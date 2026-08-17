@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f1e7" />
+  <meta name="description" content="Monitor local de rendimiento para entrenamientos FIRST LEGO League UNEARTHED." />
+  <title>FLL Performance Lab · UNEARTHED</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toastHost" class="toast-host" aria-live="polite"></div>
+
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-art" aria-hidden="true">
+      <div class="artifact artifact-a"></div>
+      <div class="artifact artifact-b"></div>
+      <div class="artifact artifact-c"></div>
+      <div class="strata strata-1"></div>
+      <div class="strata strata-2"></div>
+      <div class="strata strata-3"></div>
+      <div class="auth-art-copy">
+        <span class="eyebrow">FLL · TRAINING ANALYTICS</span>
+        <h1>Performance<br />Lab</h1>
+        <p>Entrena, mide y mejora cada lanzada.</p>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <button id="authThemeToggle" class="icon-button auth-theme" type="button" aria-label="Cambiar tema">☾</button>
+      <form id="authForm" class="auth-card" autocomplete="off">
+        <div class="brand-inline">
+          <div class="brand-icon">⬡</div>
+          <div>
+            <strong>UNEARTHED</strong>
+            <span>Monitor de rendimiento</span>
+          </div>
+        </div>
+        <div>
+          <span class="eyebrow" id="authEyebrow">ACCESO LOCAL</span>
+          <h2 id="authTitle">Iniciar sesión</h2>
+          <p id="authSubtitle" class="muted">Tus datos permanecen en este navegador.</p>
+        </div>
+
+        <label class="field-label" for="authUsername">Usuario</label>
+        <input id="authUsername" class="text-input" type="text" maxlength="40" required autocomplete="username" />
+
+        <label class="field-label" for="authPassword">Contraseña</label>
+        <input id="authPassword" class="text-input" type="password" minlength="4" maxlength="100" required autocomplete="current-password" />
+
+        <div id="confirmPasswordGroup" class="hidden">
+          <label class="field-label" for="authPasswordConfirm">Confirmar contraseña</label>
+          <input id="authPasswordConfirm" class="text-input" type="password" minlength="4" maxlength="100" autocomplete="new-password" />
+        </div>
+
+        <label id="rememberRow" class="check-row">
+          <input id="rememberSession" type="checkbox" checked />
+          <span>Mantener sesión iniciada en este dispositivo</span>
+        </label>
+
+        <button id="authSubmit" class="primary-button wide" type="submit">Entrar</button>
+        <button id="resetAccessBtn" class="link-button hidden" type="button">Olvidé el acceso · crear uno nuevo</button>
+
+        <p class="tiny-note">El acceso es local: sirve para proteger el uso cotidiano de la app, pero no reemplaza una autenticación con servidor.</p>
+      </form>
+    </div>
+  </section>
+
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">⬡</div>
+        <div>
+          <strong>FLL Performance</strong>
+          <span>UNEARTHED</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button class="nav-item active" data-view="dashboard" type="button"><span>◫</span> Resumen</button>
+        <button class="nav-item" data-view="pairs" type="button"><span>♟</span> Parejas</button>
+        <button class="nav-item" data-view="match" type="button"><span>⏱</span> Mesa y partida</button>
+        <button class="nav-item" data-view="history" type="button"><span>▤</span> Historial</button>
+        <button class="nav-item" data-view="stats" type="button"><span>⌁</span> Estadísticas</button>
+        <button class="nav-item" data-view="data" type="button"><span>⇩</span> Datos</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="storage-pill"><span class="status-dot"></span> Guardado local activo</div>
+        <small>v1.4 · GitHub Pages</small>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow" id="viewEyebrow">CENTRO DE CONTROL</span>
+          <h2 id="viewTitle">Resumen</h2>
+        </div>
+        <div class="topbar-actions">
+          <button id="themeToggle" class="icon-button" type="button" aria-label="Cambiar tema">☾</button>
+          <div class="user-chip">
+            <span class="user-avatar">U</span>
+            <div><strong id="currentUser">Usuario</strong><span>Sesión local</span></div>
+          </div>
+          <button id="logoutBtn" class="ghost-button compact" type="button">Salir</button>
+        </div>
+      </header>
+
+      <section id="dashboardView" class="view active"></section>
+
+      <section id="pairsView" class="view">
+        <div class="section-grid pairs-layout">
+          <article class="panel pair-form-panel">
+            <div class="panel-heading">
+              <div><span class="eyebrow">CONFIGURACIÓN</span><h3 id="pairFormTitle">Nueva pareja</h3></div>
+            </div>
+            <form id="pairForm">
+              <input id="pairEditId" type="hidden" />
+              <label class="field-label" for="pairName">Nombre de la pareja</label>
+              <input id="pairName" class="text-input" maxlength="40" required placeholder="Ej. Phoenix Alpha" />
+
+              <label class="field-label" for="memberOne">Integrante 1</label>
+              <input id="memberOne" class="text-input" maxlength="50" required placeholder="Nombre" />
+
+              <label class="field-label" for="memberTwo">Integrante 2</label>
+              <input id="memberTwo" class="text-input" maxlength="50" required placeholder="Nombre" />
+
+              <div class="form-actions">
+                <button class="primary-button" type="submit" id="pairSubmitBtn">Crear pareja</button>
+                <button class="ghost-button hidden" type="button" id="pairCancelEdit">Cancelar</button>
+              </div>
+            </form>
+          </article>
+          <article class="panel">
+            <div class="panel-heading">
+              <div><span class="eyebrow">EQUIPO</span><h3>Parejas registradas</h3></div>
+              <span id="pairCountBadge" class="badge">0 parejas</span>
+            </div>
+            <div id="pairCards" class="pair-cards"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="matchView" class="view"></section>
+      <section id="historyView" class="view"></section>
+      <section id="statsView" class="view"></section>
+
+      <section id="dataView" class="view">
+        <div id="dataContent"></div>
+      </section>
+
+      <footer class="app-footer">
+        <span>Herramienta de entrenamiento independiente · puntuación basada en el reglamento UNEARTHED y sus actualizaciones.</span>
+        <span>Datos almacenados únicamente en este navegador.</span>
+      </footer>
+    </main>
+  </div>
+
+  <input id="importInput" class="hidden" type="file" accept="application/json,.json" />
+  <script src="app.js"></script>
+</body>
+</html>
